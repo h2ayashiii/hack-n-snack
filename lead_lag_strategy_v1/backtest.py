@@ -4,9 +4,9 @@ Backtest / verification script for the Japan-US sector lead-lag strategy.
 Reproduces Table 2, Table 3, Table 4, and Figure 2 from the paper.
 
 Usage:
-    python -m lead_lag_strategy.backtest
-    python -m lead_lag_strategy.backtest --start 2015-01-01 --end 2025-12-31
-    python -m lead_lag_strategy.backtest --no-plot
+    python -m lead_lag_strategy_v1.backtest
+    python -m lead_lag_strategy_v1.backtest --start 2015-01-01 --end 2025-12-31
+    python -m lead_lag_strategy_v1.backtest --no-plot
 """
 
 from __future__ import annotations
@@ -22,7 +22,7 @@ import pandas as pd
 
 matplotlib.use("Agg")   # headless default; override by calling show() after
 
-from lead_lag_strategy.config import (
+from lead_lag_strategy_v1.config import (
     BACKTEST_END,
     BACKTEST_START,
     JP_TICKERS,
@@ -33,14 +33,14 @@ from lead_lag_strategy.config import (
     L,
     Q,
 )
-from lead_lag_strategy.data.fetcher import build_returns, download_ohlcv
-from lead_lag_strategy.evaluation.metrics import (
+from lead_lag_strategy_v1.data.fetcher import build_returns, download_ohlcv
+from lead_lag_strategy_v1.evaluation.metrics import (
     cumulative_wealth,
     factor_regression_table,
     summary_table,
 )
-from lead_lag_strategy.model.portfolio import compute_all_strategy_returns
-from lead_lag_strategy.model.signal import compute_all_signals
+from lead_lag_strategy_v1.model.portfolio import compute_all_strategy_returns
+from lead_lag_strategy_v1.model.signal import compute_all_signals
 
 
 # ─────────────────────────────────────────────────────────────────────────────

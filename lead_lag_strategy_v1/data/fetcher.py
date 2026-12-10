@@ -14,7 +14,7 @@ import numpy as np
 import pandas as pd
 import yfinance as yf
 
-from lead_lag_strategy.config import ALL_TICKERS, JP_TICKERS, US_TICKERS
+from lead_lag_strategy_v1.config import ALL_TICKERS, JP_TICKERS, US_TICKERS
 
 CACHE_DIR = Path(__file__).parent / "cache"
 CACHE_DIR.mkdir(exist_ok=True)

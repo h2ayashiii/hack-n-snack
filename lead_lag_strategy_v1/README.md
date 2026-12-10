@@ -126,7 +126,7 @@ $$R_{t+1} := \sum_{j \in \mathcal{J}} w_{j,t+1} r^{oc}_{j,t+1} \quad \text{(eq. 
 ## ディレクトリ構成
 
 ```
-lead_lag_strategy/
+lead_lag_strategy_v1/
 ├── README.md               # 本ファイル
 ├── requirements.txt        # 依存パッケージ
 ├── config.py               # 定数・パラメータ設定
@@ -154,7 +154,7 @@ lead_lag_strategy/
 cd hack-n-snack
 
 # 依存パッケージのインストール
-pip install -r lead_lag_strategy/requirements.txt
+pip install -r lead_lag_strategy_v1/requirements.txt
 ```
 
 ---
@@ -165,10 +165,10 @@ pip install -r lead_lag_strategy/requirements.txt
 
 ```bash
 # デフォルト設定（2015-2025年）
-python -m lead_lag_strategy.backtest
+python -m lead_lag_strategy_v1.backtest
 
 # 期間・パラメータを指定
-python -m lead_lag_strategy.backtest \
+python -m lead_lag_strategy_v1.backtest \
     --start 2015-01-01 \
     --end 2025-12-31 \
     --window 60 \
@@ -177,7 +177,7 @@ python -m lead_lag_strategy.backtest \
     --save-dir results
 
 # プロット不要の場合
-python -m lead_lag_strategy.backtest --no-plot
+python -m lead_lag_strategy_v1.backtest --no-plot
 ```
 
 **出力ファイル（results/ 以下）:**
@@ -194,20 +194,20 @@ python -m lead_lag_strategy.backtest --no-plot
 
 ```bash
 # 本日のシグナル（推奨: PCA_SUB戦略）
-python -m lead_lag_strategy.live
+python -m lead_lag_strategy_v1.live
 
 # 特定日付のシグナル
-python -m lead_lag_strategy.live --date 2025-06-26
+python -m lead_lag_strategy_v1.live --date 2025-06-26
 
 # JSON出力（システム連携向け）
-python -m lead_lag_strategy.live --json
+python -m lead_lag_strategy_v1.live --json
 
 # 戦略を変更
-python -m lead_lag_strategy.live --strategy MOM
-python -m lead_lag_strategy.live --strategy PCA_PLAIN
+python -m lead_lag_strategy_v1.live --strategy MOM
+python -m lead_lag_strategy_v1.live --strategy PCA_PLAIN
 
 # 伝播行列の可視化も出力
-python -m lead_lag_strategy.live --propagation
+python -m lead_lag_strategy_v1.live --propagation
 ```
 
 **出力例:**
@@ -232,12 +232,12 @@ python -m lead_lag_strategy.live --propagation
 ### 3. Python API
 
 ```python
-from lead_lag_strategy.data.fetcher import download_ohlcv, build_returns
-from lead_lag_strategy.model.pca import SubspaceRegularisedPCA
-from lead_lag_strategy.model.signal import compute_all_signals
-from lead_lag_strategy.model.portfolio import compute_all_strategy_returns
-from lead_lag_strategy.evaluation.metrics import summary_table
-from lead_lag_strategy.config import US_TICKERS, JP_TICKERS
+from lead_lag_strategy_v1.data.fetcher import download_ohlcv, build_returns
+from lead_lag_strategy_v1.model.pca import SubspaceRegularisedPCA
+from lead_lag_strategy_v1.model.signal import compute_all_signals
+from lead_lag_strategy_v1.model.portfolio import compute_all_strategy_returns
+from lead_lag_strategy_v1.evaluation.metrics import summary_table
+from lead_lag_strategy_v1.config import US_TICKERS, JP_TICKERS
 
 import pandas as pd
 

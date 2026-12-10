@@ -24,7 +24,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from lead_lag_strategy.config import (
+from lead_lag_strategy_1.config import (
     JP_CYCLICAL,
     JP_DEFENSIVE,
     JP_TICKERS,

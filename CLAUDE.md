@@ -4,21 +4,22 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Repository Overview
 
-This repository contains two independent Python implementations of the lead-lag strategy described in the paper *"Lead-lag strategies for Japanese and U.S. sectors using subspace regularization PCA"* (Nakagawa et al., SIG-FIN-036-13).
+This repository contains two independent Python implementations (plus an empty placeholder directory) of the lead-lag strategy described in the paper *"Lead-lag strategies for Japanese and U.S. sectors using subspace regularization PCA"* (Nakagawa et al., SIG-FIN-036-13).
 
-- **`lead_lag_strategy/`** — Structured package implementation (v1)
+- **`lead_lag_strategy_1/`** — Structured package implementation (v1)
 - **`lead_lag_strategy_v2/`** — Flat-file implementation (v2)
+- **`lead_lag_strategy_v0/`** — Empty placeholder (only `.gitkeep`)
 
 Both implement the same algorithm but differ in architecture. Neither has a test suite.
 
 ---
 
-## lead_lag_strategy/ (v1 — package)
+## lead_lag_strategy_1/ (v1 — package)
 
 ### Setup
 
 ```bash
-cd lead_lag_strategy
+cd lead_lag_strategy_1
 uv sync
 source .venv/bin/activate
 ```
@@ -27,14 +28,14 @@ source .venv/bin/activate
 
 ```bash
 # Backtest (reproduces Table 2/3/4 and Figure 2 from the paper)
-python -m lead_lag_strategy.backtest
-python -m lead_lag_strategy.backtest --start 2015-01-01 --end 2025-12-31 --no-plot
-python -m lead_lag_strategy.backtest --force-refresh   # re-download yfinance data
+python -m lead_lag_strategy_1.backtest
+python -m lead_lag_strategy_1.backtest --start 2015-01-01 --end 2025-12-31 --no-plot
+python -m lead_lag_strategy_1.backtest --force-refresh   # re-download yfinance data
 
 # Live signal (today's positions for next JP session)
-python -m lead_lag_strategy.live
-python -m lead_lag_strategy.live --date 2025-06-26 --strategy PCA_SUB
-python -m lead_lag_strategy.live --json --propagation
+python -m lead_lag_strategy_1.live
+python -m lead_lag_strategy_1.live --date 2025-06-26 --strategy PCA_SUB
+python -m lead_lag_strategy_1.live --json --propagation
 ```
 
 Outputs go to `results/` (gitignored): `performance_summary.csv`, `ff3_regression.csv`, `carhart4_regression.csv`, `cumulative_returns.png`, `strategy_returns.csv`.

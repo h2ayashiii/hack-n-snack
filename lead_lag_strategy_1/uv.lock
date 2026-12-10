@@ -407,7 +407,7 @@ wheels = [
 ]
 
 [[package]]
-name = "lead-lag-strategy"
+name = "lead-lag-strategy-1"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

@@ -15,7 +15,7 @@ from typing import Literal
 import numpy as np
 import pandas as pd
 
-from lead_lag_strategy_1.config import (
+from lead_lag_strategy_v1.config import (
     BACKTEST_END,
     BACKTEST_START,
     JP_TICKERS,
@@ -27,7 +27,7 @@ from lead_lag_strategy_1.config import (
     PRIOR_START,
     US_TICKERS,
 )
-from lead_lag_strategy_1.model.pca import (
+from lead_lag_strategy_v1.model.pca import (
     SubspaceRegularisedPCA,
     correlation_matrix,
     regularised_correlation,

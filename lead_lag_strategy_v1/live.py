@@ -5,9 +5,9 @@ Computes today's trading signal using the latest available US sector ETF data
 and outputs the JP sector long/short positions for the next Japan trading day.
 
 Usage:
-    python -m lead_lag_strategy_1.live
-    python -m lead_lag_strategy_1.live --date 2025-06-26
-    python -m lead_lag_strategy_1.live --strategy PCA_SUB --json
+    python -m lead_lag_strategy_v1.live
+    python -m lead_lag_strategy_v1.live --date 2025-06-26
+    python -m lead_lag_strategy_v1.live --strategy PCA_SUB --json
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from datetime import date, timedelta
 import numpy as np
 import pandas as pd
 
-from lead_lag_strategy_1.config import (
+from lead_lag_strategy_v1.config import (
     JP_SECTOR_NAMES,
     JP_TICKERS,
     K,
@@ -32,9 +32,9 @@ from lead_lag_strategy_1.config import (
     US_SECTOR_NAMES,
     US_TICKERS,
 )
-from lead_lag_strategy_1.data.fetcher import build_returns, download_ohlcv
-from lead_lag_strategy_1.model.pca import SubspaceRegularisedPCA
-from lead_lag_strategy_1.model.portfolio import build_weights
+from lead_lag_strategy_v1.data.fetcher import build_returns, download_ohlcv
+from lead_lag_strategy_v1.model.pca import SubspaceRegularisedPCA
+from lead_lag_strategy_v1.model.portfolio import build_weights
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -112,7 +112,7 @@ def compute_live_signal(
         signal_vec = window_data.mean().values
 
     elif strategy == "PCA_PLAIN":
-        from lead_lag_strategy_1.model.signal import _pca_plain_signal
+        from lead_lag_strategy_v1.model.signal import _pca_plain_signal
         loc = cc_all.index.get_loc(t)
         signal_vec = _pca_plain_signal(cc_all, loc, window, K_components)
         if signal_vec is None:

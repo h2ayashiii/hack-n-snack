@@ -20,7 +20,7 @@ from typing import Optional
 import numpy as np
 import pandas as pd
 
-from lead_lag_strategy_1.config import TRADING_DAYS_PER_YEAR
+from lead_lag_strategy_v1.config import TRADING_DAYS_PER_YEAR
 
 try:
     import statsmodels.api as sm
